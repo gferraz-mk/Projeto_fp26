@@ -15,7 +15,7 @@ def ler_produtos(ficheiro):
             produtos [campos[0]] = { 
                 "nome" : campos[1],
                 "categoria" : campos[2],
-                "preco" : campos[3],
+                "preco" : float(campos[3]),
                 "stock" : campos[4],
                 "receita" : campos[5]
 

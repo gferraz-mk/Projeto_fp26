@@ -14,14 +14,15 @@ def iniciar(produtos):
     abas.pack(fill="both", expand=True)
 
 
-
+    #aba dos produtos
+    aba_p = aba_produtos.criar_aba(abas, produtos, meu_carrinho)
+    abas.add(aba_p, text="Produtos")
+    
     #aba do carrinho
     aba_carrinho = carrinho.criar_aba(abas, produtos, meu_carrinho)
     abas.add(aba_carrinho, text="Carrinho")
 
 
-    #aba dos produtos
-    aba_p = aba_produtos.criar_aba(abas, produtos, meu_carrinho)
-    abas.add(aba_p, text="Produtos")
+    
 
     jan.mainloop()

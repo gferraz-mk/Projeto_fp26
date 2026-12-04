@@ -10,13 +10,14 @@ from gui import app
 
 def main():
     if len(sys.argv) > 1:
-        ficheiro = sys.argv[1]
+        ficheiro = sys.argv[1] #verifica se o utilizador escreveu o nome do ficeiro no terminal (possivel tirar depois)
     else:
         ficheiro = "farmacia/produtos.txt"
 
 
-    produtos = ler_produtos(ficheiro)
-    app.iniciar(produtos)
+    produtos = ler_produtos(ficheiro) #faz o dicionario dos produtos
+
+    app.iniciar(produtos) #inicia a aplicação e as funções do carrinho e dos produtos
 
 
 if __name__ == "__main__":
