@@ -1,33 +1,9 @@
 # README - Informações sobre o trabalho
 
-
-
-
-Por agora a main é o proj.py, executa para veres o programa a correr
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 Este ficheiro tem a identificação do grupo e instruções e informações
 necessárias para os utilizadores testarem e avaliarem o trabalho.
 
-GRUPO: ...  (Preenche aqui o nome do grupo (tipo P17X))
+GRUPO: P...X
 
 
 ## Informações Gerais (NÃO ALTERAR)
@@ -38,40 +14,49 @@ e tem de ser executável num ambiente Unix standard (Linux, WSL ou MacOS).
 
 ## Instalação
 
-(Coloque aqui instruções que sejam necessárias para se poder correr o programa
-sem problemas.  Por exemplo, para instalar módulos opcionais requeridos.)
-
-...
-
+Não são necessários módulos externos, só a biblioteca padrão (tkinter).
+Em Debian/Ubuntu, se faltar: sudo apt install python3-tk
+Em Arch: sudo pacman -S tk
 
 ## Executar o programa
 
-(Coloque aqui instruções para executar o programa, exemplos de linhas de
-comando, descrição dos argumentos, etc.)
+    python3 prog.py                  usa o produtos.txt
+    python3 prog.py outro.txt        usa outro ficheiro com o mesmo formato
 
-...
+Formato do ficheiro (1.ª linha é o cabeçalho, campos separados por vírgulas):
+
+    codigo,nome,categoria,preco,stock,receita
 
 
 ## Funcionalidades base
 
-(Para cada funcionalidade pedida no enunciado, indique se foi implementada
-completa ou parcialmente, e pode acrescentar outras informações relevantes.)
+Todas implementadas:
 
-...
+- Ler produtos do ficheiro (por defeito ou passado como argumento).
+- Consultar produtos, com filtro por categoria e por nome.
+- Adicionar ao carrinho, validando código, quantidade e stock.
+- Consultar o carrinho, com descontos e total.
+- Desconto de 10% em 3 ou mais unidades de produtos sem receita.
+- Pagar e emitir fatura por categoria, atualizando o stock e esvaziando
+  o carrinho.
+- Guardar o stock no ficheiro ao fechar a janela.
+
+Robustez: inputs inválidos do utilizador são tratados com mensagens de
+erro. Linhas mal formadas no ficheiro de produtos não são tratadas.
 
 
 ## Funcionalidades extra
 
-(Descreva aqui quaisquer funcionalidades ou aspetos extra que tenha
-acrescentado no seu trabalho.)
-
-...
+Nenhuma.
 
 
 ## Casos de teste
 
-(Coloque aqui sugestões de casos de teste, que entenda serem relevantes para
-demonstrar a correção e robustez e funcionalidades do seu programa.)
-
-...
-
+1. Adicionar sem selecionar produto, ou com quantidade "abc", "0" ou "-1".
+2. Pedir mais unidades do que o stock (também somando várias adições).
+3. Adicionar 2 unidades de um produto sem receita (sem desconto) e mais 1
+   (desconto de 10%).
+4. Adicionar 3 unidades de um produto com receita (sem desconto).
+5. Pagar com o carrinho vazio (erro).
+6. Pagar: fatura por categoria, carrinho vazio e stock atualizado.
+7. Fechar a janela e confirmar que o produtos.txt foi atualizado.
