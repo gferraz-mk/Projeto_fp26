@@ -3,7 +3,7 @@
 Este ficheiro tem a identificação do grupo e instruções e informações
 necessárias para os utilizadores testarem e avaliarem o trabalho.
 
-GRUPO: P...X
+GRUPO: P8L
 
 
 ## Informações Gerais (NÃO ALTERAR)
